@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ember & Wick — hand-poured soy wax candles made in small batches." />
+  <title>Ember &amp; Wick | Handmade Soy Candles</title>
+
+  <!-- Google Fonts: Playfair Display (headings) + Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ 1. STICKY NAVBAR ============ -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Ember and Wick, home">
+        <span aria-hidden="true">🕯️</span> Ember <span class="logo-amp">&amp;</span> Wick
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Cart button: count is announced politely to screen readers -->
+        <button class="cart-btn" type="button" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+              d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6.2M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+          </svg>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+          <span class="visually-hidden">items in cart</span>
+        </button>
+
+        <!-- Hamburger toggle (visible on mobile only) -->
+        <button class="hamburger" id="hamburger" type="button"
+          aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content fade-in">
+        <p class="eyebrow">Hand-poured in small batches</p>
+        <h1 id="hero-title">Light up your moments</h1>
+        <p class="hero-subtitle">
+          Clean-burning soy candles with scents that turn any evening into a quiet ritual.
+        </p>
+        <a href="#shop" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- ============ 3. FEATURED COLLECTION ============ -->
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <header class="section-header fade-in">
+          <p class="eyebrow">Featured Collection</p>
+          <h2 id="shop-title">Our Bestselling Scents</h2>
+        </header>
+
+        <div class="product-grid">
+          <!-- Each card uses a CSS-drawn candle; --wax sets its colour -->
+          <article class="product-card fade-in">
+            <div class="product-image" style="--wax: #F3E3C3;" role="img" aria-label="Cream-coloured Vanilla Bean candle">
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="product-body">
+              <h3>Vanilla Bean</h3>
+              <p class="product-desc">Warm Madagascar vanilla with a soft hint of caramel.</p>
+              <div class="product-footer">
+                <p class="price">₹649</p>
+                <button class="btn btn-small add-to-cart" type="button" data-product="Vanilla Bean">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card fade-in">
+            <div class="product-image" style="--wax: #C9B6E4;" role="img" aria-label="Lilac Lavender Dreams candle">
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="product-body">
+              <h3>Lavender Dreams</h3>
+              <p class="product-desc">Calming French lavender blended with chamomile.</p>
+              <div class="product-footer">
+                <p class="price">₹699</p>
+                <button class="btn btn-small add-to-cart" type="button" data-product="Lavender Dreams">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card fade-in">
+            <div class="product-image" style="--wax: #C89F7A;" role="img" aria-label="Tan Sandalwood candle">
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="product-body">
+              <h3>Sandalwood</h3>
+              <p class="product-desc">Creamy Mysore sandalwood with grounding cedar notes.</p>
+              <div class="product-footer">
+                <p class="price">₹799</p>
+                <button class="btn btn-small add-to-cart" type="button" data-product="Sandalwood">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card fade-in">
+            <div class="product-image" style="--wax: #B5652E;" role="img" aria-label="Rust-coloured Cinnamon Spice candle">
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="product-body">
+              <h3>Cinnamon Spice</h3>
+              <p class="product-desc">Cinnamon bark, clove and orange peel — pure festive comfort.</p>
+              <div class="product-footer">
+                <p class="price">₹649</p>
+                <button class="btn btn-small add-to-cart" type="button" data-product="Cinnamon Spice">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card fade-in">
+            <div class="product-image" style="--wax: #9FCBD6;" role="img" aria-label="Pale blue Ocean Breeze candle">
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="product-body">
+              <h3>Ocean Breeze</h3>
+              <p class="product-desc">Crisp sea salt, driftwood and a splash of citrus.</p>
+              <div class="product-footer">
+                <p class="price">₹699</p>
+                <button class="btn btn-small add-to-cart" type="button" data-product="Ocean Breeze">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card fade-in">
+            <div class="product-image" style="--wax: #EBB2B8;" role="img" aria-label="Blush pink Rose Garden candle">
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="product-body">
+              <h3>Rose Garden</h3>
+              <p class="product-desc">Fresh-cut damask rose with dewy green leaves.</p>
+              <div class="product-footer">
+                <p class="price">₹749</p>
+                <button class="btn btn-small add-to-cart" type="button" data-product="Rose Garden">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. WHY CHOOSE US ============ -->
+    <section class="section section-alt" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section-header fade-in">
+          <p class="eyebrow">Why Ember &amp; Wick</p>
+          <h2 id="why-title">Crafted With Care</h2>
+        </header>
+
+        <div class="feature-grid">
+          <div class="feature-box fade-in">
+            <div class="feature-icon" aria-hidden="true">🌱</div>
+            <h3>100% Soy Wax</h3>
+            <p>Natural, renewable soy wax that burns cleaner and soot-free — kinder to your home and the planet.</p>
+          </div>
+          <div class="feature-box fade-in">
+            <div class="feature-icon" aria-hidden="true">🤲</div>
+            <h3>Hand-Poured</h3>
+            <p>Every candle is poured by hand in small batches, so each one gets the attention it deserves.</p>
+          </div>
+          <div class="feature-box fade-in">
+            <div class="feature-icon" aria-hidden="true">⏳</div>
+            <h3>Long Burning</h3>
+            <p>Up to 50 hours of slow, even burn time with cotton wicks that keep the glow steady.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-visual fade-in" aria-hidden="true">
+          <div class="about-candles">
+            <div class="candle candle-lg" style="--wax: #F3E3C3;"><span class="flame"></span></div>
+            <div class="candle candle-md" style="--wax: #C89F7A;"><span class="flame"></span></div>
+            <div class="candle candle-sm" style="--wax: #EBB2B8;"><span class="flame"></span></div>
+          </div>
+        </div>
+        <div class="about-text fade-in">
+          <p class="eyebrow">Our Story</p>
+          <h2 id="about-title">Born at a Kitchen Table</h2>
+          <p>
+            Ember &amp; Wick began on a rainy monsoon evening, with a single pot of melted wax and a
+            wish to make our small apartment feel like home. What started as gifts for friends soon
+            became a little studio filled with jars, wicks and the scent of vanilla.
+          </p>
+          <p>
+            Today we still pour every candle by hand, using pure soy wax, cotton wicks and
+            fragrance oils free from harmful additives. Each one is made to be a small moment of
+            calm in a busy day.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. CUSTOMER REVIEWS ============ -->
+    <section class="section section-alt" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-header fade-in">
+          <p class="eyebrow">Reviews</p>
+          <h2 id="reviews-title">Loved by Our Customers</h2>
+        </header>
+
+        <div class="review-grid">
+          <figure class="review-card fade-in">
+            <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+            <blockquote>
+              <p>“The Sandalwood candle fills my whole living room. It burned for weeks and looks beautiful on my shelf.”</p>
+            </blockquote>
+            <figcaption><strong>Priya S.</strong> <span>Bengaluru</span></figcaption>
+          </figure>
+
+          <figure class="review-card fade-in">
+            <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+            <blockquote>
+              <p>“Lavender Dreams is now part of my bedtime routine. Gentle, calming and not overpowering at all.”</p>
+            </blockquote>
+            <figcaption><strong>Arjun M.</strong> <span>Pune</span></figcaption>
+          </figure>
+
+          <figure class="review-card fade-in">
+            <p class="stars" aria-label="Rated 4 out of 5">★★★★<span class="star-muted">★</span></p>
+            <blockquote>
+              <p>“Gifted the Rose Garden set to my mother and she adored it. Lovely packaging, quick delivery.”</p>
+            </blockquote>
+            <figcaption><strong>Neha K.</strong> <span>Delhi</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. NEWSLETTER ============ -->
+    <section class="section newsletter" aria-labelledby="newsletter-title">
+      <div class="container newsletter-box fade-in">
+        <h2 id="newsletter-title">Join the Glow</h2>
+        <p>Get new scent launches, cozy tips and 10% off your first order.</p>
+
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="email" class="visually-hidden">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+            autocomplete="email" required aria-describedby="newsletter-message" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 8. FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo footer-logo">Ember <span class="logo-amp">&amp;</span> Wick</p>
+        <p>Hand-poured soy candles for slow, cozy moments.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <p><a href="mailto:hello@emberandwick.com">hello@emberandwick.com</a></p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Follow Us</h2>
+        <ul class="social-links">
+          <li><a href="#" aria-label="Ember and Wick on Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Ember and Wick on Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="Ember and Wick on Pinterest">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> Ember &amp; Wick. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast shown when an item is added to the cart -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
