@@ -6,13 +6,15 @@
   <meta name="description" content="Ember & Wick — hand-poured soy wax candles made in small batches." />
   <title>Ember &amp; Wick | Handmade Soy Candles</title>
 
-  <!-- Google Fonts: Playfair Display (headings) + Poppins (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <!--
+    Fonts (Playfair Display + Poppins) are self-hosted in /fonts and declared in style.css.
+    That means no third-party requests, no SRI needed, and a strict CSP.
+  -->
+  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Hero image is the largest above-the-fold element, so start loading it early -->
+  <link rel="preload" href="images/hero.webp" as="image" type="image/webp" fetchpriority="high" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -58,7 +60,11 @@
   <main id="main">
     <!-- ============ 2. HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
+      <!-- Hero photo: not lazy-loaded because it's visible immediately -->
+      <img class="hero-bg" src="images/hero.webp" width="1920" height="1080"
+        alt="Several lit candles glowing warmly in a dimly lit, cozy room"
+        fetchpriority="high" decoding="async" />
+      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content fade-in">
         <p class="eyebrow">Hand-poured in small batches</p>
         <h1 id="hero-title">Light up your moments</h1>
@@ -78,10 +84,11 @@
         </header>
 
         <div class="product-grid">
-          <!-- Each card uses a CSS-drawn candle; --wax sets its colour -->
+          <!-- Product photos come from scripts/fetch-images.js (800×600 WebP) -->
           <article class="product-card fade-in">
-            <div class="product-image" style="--wax: #F3E3C3;" role="img" aria-label="Cream-coloured Vanilla Bean candle">
-              <div class="candle"><span class="flame"></span></div>
+            <div class="product-image">
+              <img src="images/vanilla-bean.webp" width="800" height="600"
+                alt="Lit vanilla-scented candle in a glass jar with soft, warm light" loading="lazy" decoding="async" />
             </div>
             <div class="product-body">
               <h3>Vanilla Bean</h3>
@@ -94,8 +101,9 @@
           </article>
 
           <article class="product-card fade-in">
-            <div class="product-image" style="--wax: #C9B6E4;" role="img" aria-label="Lilac Lavender Dreams candle">
-              <div class="candle"><span class="flame"></span></div>
+            <div class="product-image">
+              <img src="images/lavender-dreams.webp" width="800" height="600"
+                alt="Lavender-scented candle surrounded by sprigs of dried lavender" loading="lazy" decoding="async" />
             </div>
             <div class="product-body">
               <h3>Lavender Dreams</h3>
@@ -108,8 +116,9 @@
           </article>
 
           <article class="product-card fade-in">
-            <div class="product-image" style="--wax: #C89F7A;" role="img" aria-label="Tan Sandalwood candle">
-              <div class="candle"><span class="flame"></span></div>
+            <div class="product-image">
+              <img src="images/sandalwood.webp" width="800" height="600"
+                alt="Sandalwood candle in a jar with a crackling wooden wick" loading="lazy" decoding="async" />
             </div>
             <div class="product-body">
               <h3>Sandalwood</h3>
@@ -122,8 +131,9 @@
           </article>
 
           <article class="product-card fade-in">
-            <div class="product-image" style="--wax: #B5652E;" role="img" aria-label="Rust-coloured Cinnamon Spice candle">
-              <div class="candle"><span class="flame"></span></div>
+            <div class="product-image">
+              <img src="images/cinnamon-spice.webp" width="800" height="600"
+                alt="Glowing cinnamon spice candle beside cinnamon sticks" loading="lazy" decoding="async" />
             </div>
             <div class="product-body">
               <h3>Cinnamon Spice</h3>
@@ -136,8 +146,9 @@
           </article>
 
           <article class="product-card fade-in">
-            <div class="product-image" style="--wax: #9FCBD6;" role="img" aria-label="Pale blue Ocean Breeze candle">
-              <div class="candle"><span class="flame"></span></div>
+            <div class="product-image">
+              <img src="images/ocean-breeze.webp" width="800" height="600"
+                alt="Fresh ocean breeze candle styled with seashells" loading="lazy" decoding="async" />
             </div>
             <div class="product-body">
               <h3>Ocean Breeze</h3>
@@ -150,8 +161,9 @@
           </article>
 
           <article class="product-card fade-in">
-            <div class="product-image" style="--wax: #EBB2B8;" role="img" aria-label="Blush pink Rose Garden candle">
-              <div class="candle"><span class="flame"></span></div>
+            <div class="product-image">
+              <img src="images/rose-garden.webp" width="800" height="600"
+                alt="Rose-scented candle next to fresh rose petals" loading="lazy" decoding="async" />
             </div>
             <div class="product-body">
               <h3>Rose Garden</h3>
@@ -197,12 +209,13 @@
     <!-- ============ 5. ABOUT ============ -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
-        <div class="about-visual fade-in" aria-hidden="true">
-          <div class="about-candles">
-            <div class="candle candle-lg" style="--wax: #F3E3C3;"><span class="flame"></span></div>
-            <div class="candle candle-md" style="--wax: #C89F7A;"><span class="flame"></span></div>
-            <div class="candle candle-sm" style="--wax: #EBB2B8;"><span class="flame"></span></div>
-          </div>
+        <div class="about-visual fade-in">
+          <img class="about-main" src="images/workshop.webp" width="800" height="1000"
+            alt="Hands carefully pouring melted wax into a candle jar in a small workshop"
+            loading="lazy" decoding="async" />
+          <img class="about-inset" src="images/ambience.webp" width="640" height="480"
+            alt="Candles softly lighting a cozy living space in the evening"
+            loading="lazy" decoding="async" />
         </div>
         <div class="about-text fade-in">
           <p class="eyebrow">Our Story</p>
@@ -266,7 +279,9 @@
         <form class="newsletter-form" id="newsletter-form" novalidate>
           <label for="email" class="visually-hidden">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@example.com"
-            autocomplete="email" required aria-describedby="newsletter-message" />
+            autocomplete="email" inputmode="email" maxlength="254"
+            autocapitalize="off" spellcheck="false"
+            required aria-describedby="newsletter-message" />
           <button type="submit" class="btn btn-primary">Subscribe</button>
         </form>
         <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
@@ -288,12 +303,17 @@
       <div>
         <h2 class="footer-heading">Follow Us</h2>
         <ul class="social-links">
-          <li><a href="#" aria-label="Ember and Wick on Instagram">Instagram</a></li>
-          <li><a href="#" aria-label="Ember and Wick on Facebook">Facebook</a></li>
-          <li><a href="#" aria-label="Ember and Wick on Pinterest">Pinterest</a></li>
+          <!-- TODO: replace with your real profile URLs -->
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
     </div>
+    <!-- Filled in from images/credits.json by script.js; this text is the fallback -->
+    <p class="photo-credits" id="photo-credits">
+      Photos from <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Pixabay</a>.
+    </p>
     <p class="copyright">&copy; <span id="year">2026</span> Ember &amp; Wick. All rights reserved.</p>
   </footer>
 

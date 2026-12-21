@@ -1,0 +1,17 @@
+{
+  "name": "ember-and-wick",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static homepage for the Ember & Wick candle shop",
+  "type": "module",
+  "scripts": {
+    "fetch-images": "node scripts/fetch-images.js",
+    "check-alts": "node scripts/check-alts.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

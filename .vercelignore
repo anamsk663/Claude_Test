@@ -1,0 +1,10 @@
+# Keep build-time and secret files off the public site.
+.env
+.env.*
+node_modules/
+scripts/
+package.json
+package-lock.json
+.gitignore
+.vercelignore
+README.md

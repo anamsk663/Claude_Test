@@ -2,6 +2,30 @@
    Ember & Wick — Stylesheet
    ========================================================= */
 
+/* ---------- Self-hosted fonts (SIL Open Font License) ---------- */
+/* Playfair Display is a variable font, so one file covers weights 500–700 */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/playfair-display-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Latin-extended subset: includes the rupee sign ₹ (U+20B9) used in prices */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/playfair-display-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face { font-family: "Poppins"; font-weight: 300; font-display: swap; src: url("fonts/poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("fonts/poppins-600.woff2") format("woff2"); }
+
 /* ---------- Design tokens ---------- */
 :root {
   --cream: #FAF5EE;
@@ -257,89 +281,48 @@ button { font: inherit; cursor: pointer; }
   place-items: center;
   text-align: center;
   padding: 5rem 0;
-  background:
-    radial-gradient(circle at 50% 110%, rgba(217, 142, 63, 0.55), transparent 55%),
-    linear-gradient(160deg, #FAF5EE 0%, #F4E2C8 50%, #EBC594 100%);
+  color: var(--cream);
+  /* Warm gradient shows while the photo loads (or if it's missing) */
+  background: linear-gradient(160deg, #5A3F2E 0%, #3B2A20 60%, #2A1D16 100%);
 }
 
-/* Soft flickering glow behind the headline */
-.hero-glow {
+/* Full-bleed background photo */
+.hero-bg {
   position: absolute;
-  width: 520px; height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 200, 120, 0.55), transparent 70%);
-  filter: blur(20px);
-  animation: glow 5s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-@keyframes glow {
-  from { transform: scale(0.9); opacity: 0.7; }
-  to   { transform: scale(1.1); opacity: 1; }
+
+/* Dark warm overlay keeps the cream text readable on any photo */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(42, 29, 22, 0.55) 0%, rgba(42, 29, 22, 0.8) 100%),
+    linear-gradient(to top, rgba(217, 142, 63, 0.25), transparent 50%);
 }
 
 .hero-content { position: relative; max-width: 720px; }
 .hero h1 {
   font-size: clamp(2.75rem, 7vw, 5rem);
   margin-bottom: 1.2rem;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
 }
+.hero .eyebrow { color: #F5C48A; }
 .hero-subtitle {
   font-size: clamp(1rem, 2vw, 1.2rem);
-  color: var(--brown-soft);
+  color: #F1E6D6;
   max-width: 520px;
   margin: 0 auto 2.4rem;
 }
-
-/* =========================================================
-   CSS-drawn candle (used in products + about)
-   ========================================================= */
-.candle {
-  --w: 70px;
-  --h: 96px;
-  position: relative;
-  width: var(--w);
-  height: var(--h);
-  background: linear-gradient(90deg, rgba(0,0,0,0.08), transparent 35%, rgba(255,255,255,0.35) 60%, rgba(0,0,0,0.06)), var(--wax, #F3E3C3);
-  border-radius: 10px 10px 14px 14px;
-  box-shadow: inset 0 -8px 12px rgba(0, 0, 0, 0.08), 0 12px 20px rgba(59, 42, 32, 0.18);
+.hero .btn-primary {
+  background: var(--amber);
+  color: var(--brown);
+  font-weight: 600;
 }
-/* Melted top rim */
-.candle::before {
-  content: "";
-  position: absolute;
-  top: -6px; left: 0; right: 0;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--wax, #F3E3C3);
-  filter: brightness(1.05);
-  box-shadow: inset 0 -3px 4px rgba(0, 0, 0, 0.08);
-}
-/* Wick */
-.candle::after {
-  content: "";
-  position: absolute;
-  top: -16px; left: 50%;
-  width: 2px; height: 12px;
-  background: #2A1D16;
-  transform: translateX(-50%);
-  border-radius: 2px;
-}
-/* Flame */
-.flame {
-  position: absolute;
-  top: -44px; left: 50%;
-  width: 16px; height: 30px;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: radial-gradient(ellipse at 50% 75%, #FFF6D5 0%, #FFD27A 40%, #F29A3A 75%, transparent 100%);
-  box-shadow: 0 0 20px 6px rgba(255, 190, 90, 0.55);
-  transform-origin: 50% 100%;
-  animation: flicker 2.2s ease-in-out infinite alternate;
-}
-@keyframes flicker {
-  0%   { transform: translateX(-50%) rotate(-2deg) scaleY(1); }
-  40%  { transform: translateX(-50%) rotate(2deg) scaleY(1.08); }
-  70%  { transform: translateX(-50%) rotate(-1deg) scaleY(0.95); }
-  100% { transform: translateX(-50%) rotate(1deg) scaleY(1.04); }
-}
+.hero .btn-primary:hover { background: #E8A055; }
 
 /* =========================================================
    3. Product cards
@@ -365,13 +348,18 @@ button { font: inherit; cursor: pointer; }
 }
 
 .product-image {
-  height: 220px;
-  display: grid;
-  place-items: center;
-  padding-top: 2rem;
-  background: radial-gradient(circle at 50% 40%, #FFF3DE, var(--beige) 70%);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--beige); /* placeholder colour while the image loads */
 }
-.product-card:hover .flame { box-shadow: 0 0 30px 10px rgba(255, 190, 90, 0.65); }
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.product-card:hover .product-image img { transform: scale(1.06); }
 
 .product-body {
   padding: 1.5rem;
@@ -432,20 +420,27 @@ button { font: inherit; cursor: pointer; }
   gap: 4rem;
   align-items: center;
 }
+/* Two-photo collage: tall workshop shot plus an overlapping ambience inset */
 .about-visual {
-  aspect-ratio: 1 / 0.85;
+  position: relative;
+  padding: 0 12% 12% 0;
+}
+.about-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
-  background: radial-gradient(circle at 50% 70%, rgba(217, 142, 63, 0.4), transparent 60%),
-              linear-gradient(160deg, #F4E2C8, #E3BD8D);
-  display: grid;
-  place-items: end center;
-  padding-bottom: 15%;
+  background: var(--beige-deep);
   box-shadow: var(--shadow);
 }
-.about-candles { display: flex; align-items: flex-end; gap: 1.5rem; }
-.candle-lg { --w: 90px; --h: 150px; }
-.candle-md { --w: 80px; --h: 110px; }
-.candle-sm { --w: 64px; --h: 80px; }
+.about-inset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 55%;
+  border: 6px solid var(--cream);
+  box-shadow: var(--shadow-hover) !important;
+}
 
 .about-text h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 1.2rem; }
 .about-text p + p { margin-top: 1rem; }
@@ -547,10 +542,17 @@ button { font: inherit; cursor: pointer; }
 .site-footer a { text-decoration: none; transition: color var(--transition); }
 .site-footer a:hover { color: var(--amber-dark); text-decoration: underline; }
 .social-links li + li { margin-top: 0.4rem; }
+.photo-credits {
+  text-align: center;
+  font-size: 0.8rem;
+  margin-top: 3rem;
+  padding-inline: 1.25rem;
+}
+.photo-credits a { text-decoration: underline; }
 .copyright {
   text-align: center;
   font-size: 0.85rem;
-  margin-top: 3rem;
+  margin-top: 1rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--beige-deep);
 }

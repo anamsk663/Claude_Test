@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit real environment files
+.env
+.env.*
+!.env.example
+
+# Vercel local config
+.vercel/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
